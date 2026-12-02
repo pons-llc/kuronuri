@@ -48,7 +48,13 @@ kuronuri は次の手順で、下の文字を**原理的に残さない**よう�
 
 ## 配布
 
-`dist/kuronuri.html` を 1 ファイルだけ配れば動きます（社内共有フォルダ、メール添付、Web サーバーへの設置など）。
+`kuronuri.html` を 1 ファイルだけ配れば動きます（社内共有フォルダ、メール添付、Web サーバーへの設置など）。
+
+GitHub Pages には、`main` ブランチへの push のたびに GitHub Actions（[.github/workflows/pages.yml](.github/workflows/pages.yml)）がソースからビルドして公開します。
+
+- 公開ページ：`https://<ユーザー名>.github.io/<リポジトリ名>/`
+- 配布用ファイル：同じ場所の `kuronuri.html`（SHA-256 は `kuronuri.html.sha256`）
+- 初回のみ、リポジトリの Settings → Pages → Source を「GitHub Actions」にしてください
 同梱しているオープンソースのライセンス全文は HTML 内に含まれていて、画面右下の「ライセンス」から表示できます。
 **このファイルを改変せずに配る限り、追加の作業は不要です。**
 
