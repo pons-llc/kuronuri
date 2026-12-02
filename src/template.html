@@ -1,0 +1,131 @@
+<!doctype html>
+<!--
+  kuronuri - ブラウザだけで完結する PDF 黒塗りツール
+  SPDX-License-Identifier: MIT (kuronuri 本体)
+
+  This single file also bundles third-party software:
+/*@@BUNDLED_LIST@@*/
+  Full license texts: see the "ライセンス" dialog in the app, or the
+  "kuronuri-licenses" JSON block near the end of this file.
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>kuronuri - PDF黒塗りツール</title>
+<style>
+/*@@STYLE@@*/
+</style>
+</head>
+<body class="">
+<header>
+  <h1>kuronuri<span>■■</span></h1>
+  <button id="open-btn" class="primary">PDFを開く</button>
+  <input id="file-input" type="file" accept="application/pdf,.pdf" hidden>
+  <span class="file-name" id="file-name"></span>
+  <span class="spacer"></span>
+  <button id="undo-btn" title="元に戻す (Ctrl+Z)" disabled>元に戻す</button>
+  <label>表示 <select id="zoom">
+    <option value="0.5">50%</option>
+    <option value="0.75">75%</option>
+    <option value="1" selected>100%</option>
+    <option value="1.25">125%</option>
+    <option value="1.5">150%</option>
+    <option value="2">200%</option>
+  </select></label>
+  <label title="オフにすると黒塗りを完全な黒で表示します（書き出し結果は常に完全な黒）"><input type="checkbox" id="see-through" checked> 下を透かして表示</label>
+</header>
+
+<main>
+  <div id="viewer">
+    <div id="empty">
+      <div>
+        <p class="big">PDFをここにドロップ、または「PDFを開く」</p>
+        <p>ページ上をドラッグすると黒塗り範囲を追加できます。</p>
+        <p>ファイルはこのブラウザの中だけで処理され、外部へは送信されません。</p>
+      </div>
+    </div>
+    <div id="pages"></div>
+  </div>
+
+  <aside>
+    <section>
+      <h2>⓪ 黒塗り漏れチェック（任意）</h2>
+      <p class="hint">黒や白の四角で隠れているのに、文字データが残っている箇所を探します。他の人が作った黒塗りPDFの確認にも使えます。</p>
+      <div class="opts">
+        <label>黒とみなす：RGBすべて <input type="number" id="opt-dark" min="0" max="255" value="55"> 以下</label>
+        <label>白とみなす：RGBすべて <input type="number" id="opt-light" min="0" max="255" value="200"> 以上</label>
+        <label><input type="checkbox" id="opt-othercolor" checked> その他の単色で隠れた文字も検知</label>
+      </div>
+      <div class="row"><button id="detect-btn" disabled>隠れた文字を検知</button></div>
+      <div id="detect-result"></div>
+    </section>
+
+    <section>
+      <h2>① 範囲を指定</h2>
+      <p class="hint">ページ上をドラッグで追加。クリックで選択し、× または Delete キーで削除。</p>
+      <div class="stat" id="rect-count">黒塗り: 0 件</div>
+      <div class="row">
+        <button id="clear-search-btn" disabled>自動で追加した分を消す</button>
+        <button id="clear-all-btn" disabled>すべて消す</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>② 文字を検索して黒塗り（任意）</h2>
+      <textarea id="search-terms" placeholder="1行に1語&#10;例）山田太郎&#10;090-1234-5678"></textarea>
+      <div class="opts">
+        <label><input type="checkbox" id="opt-space" checked> 空白・改行を無視</label>
+        <label><input type="checkbox" id="opt-width" checked> 全角/半角・大小文字を区別しない</label>
+        <label><input type="checkbox" id="opt-regex"> 正規表現</label>
+      </div>
+      <div class="row"><button id="search-btn" disabled>検索して追加</button></div>
+      <div id="search-result"></div>
+      <p class="hint">スキャンPDFなど文字情報がないページは検索できません。手動で範囲を指定してください。検索で付けた範囲は必ず目視で確認してください。</p>
+    </section>
+
+    <section>
+      <h2>③ 書き出し</h2>
+      <div class="opts">
+        <label>解像度 <select id="dpi">
+          <option value="150">150 dpi（軽い）</option>
+          <option value="200" selected>200 dpi（標準）</option>
+          <option value="300">300 dpi（高画質）</option>
+        </select></label>
+        <label>画像形式 <select id="format">
+          <option value="jpeg" selected>JPEG（サイズ小）</option>
+          <option value="png">可逆圧縮（劣化なし・サイズ大）</option>
+        </select></label>
+      </div>
+      <div class="row"><button id="export-btn" class="primary" disabled>黒塗りPDFを作成</button></div>
+      <div id="progress"><div></div></div>
+      <div id="export-result"></div>
+      <p class="hint">全ページを画像に変換して新しいPDFを作ります。黒塗りの下の文字・メタデータ・注釈・添付ファイル・非表示レイヤーなどは一切引き継がれません（その代わり文字の検索・コピーはできなくなります）。</p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span>オフライン動作・外部通信なし</span>
+  <span class="spacer"></span>
+  <span>kuronuri v/*@@VERSION@@*/</span>
+  <button class="link" id="license-btn">ライセンス</button>
+</footer>
+
+<dialog id="license-dlg">
+  <div class="dlg-head"><h2>ライセンス</h2><button id="license-close">閉じる</button></div>
+  <div class="dlg-body" id="license-body"></div>
+</dialog>
+
+<script type="application/json" id="kuronuri-licenses">/*@@LICENSES_JSON@@*/</script>
+<script type="application/json" id="kuronuri-assets">/*@@ASSETS_JSON@@*/</script>
+<script>
+/*@@PDF_WRITER_JS@@*/
+</script>
+<script>
+/*@@APP_JS@@*/
+</script>
+</body>
+</html>
