@@ -63,7 +63,7 @@ const licenses = [
       readText(pdfjsDir, 'wasm', 'LICENSE_PDFJS_OPENJPEG'),
   },
   {
-    name: 'PDFium JBIG2 decoder (via pdfjs-dist/wasm/jbig2.wasm)', version: v, license: 'BSD-3-Clause',
+    name: 'PDFium JBIG2 decoder (via pdfjs-dist/wasm/jbig2.wasm)', version: v, license: 'BSD-3-Clause AND Apache-2.0',
     text: readText(pdfjsDir, 'wasm', 'LICENSE_JBIG2') + '\n\n----- pdf.js JBIG2 wrapper -----\n\n' +
       readText(pdfjsDir, 'wasm', 'LICENSE_PDFJS_JBIG2'),
   },

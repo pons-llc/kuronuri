@@ -317,7 +317,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-## PDFium JBIG2 decoder (via pdfjs-dist/wasm/jbig2.wasm) 6.5.438 — BSD-3-Clause
+## PDFium JBIG2 decoder (via pdfjs-dist/wasm/jbig2.wasm) 6.5.438 — BSD-3-Clause AND Apache-2.0
 
 ```text
 // Copyright 2014 The PDFium Authors
