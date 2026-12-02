@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kuronuri - 黒塗りの下の文字を残さないPDF黒塗りツール</title>
+<meta name="description" content="ブラウザだけで動く無料・オープンソースのPDF黒塗りツール。黒塗りの下に文字データを残さず、隠れた文字の検知もできます。ファイルは外部に送信されません。">
+<style>
+:root { --ink:#1c1f24; --muted:#5d6470; --line:#d5d9e0; --bg:#f6f7f9; --accent:#1f5fd1; --ok:#1b7f3b; --warn:#9a5b00; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color:var(--ink); background:#fff; line-height:1.8; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+header.hero { background: var(--bg); border-bottom: 1px solid var(--line); padding: 48px 0 40px; }
+.logo { font-size: 28px; font-weight: 800; letter-spacing: .02em; margin: 0; }
+.logo span { display:inline-block; background:#000; color:#000; border-radius:2px; margin-left:4px; user-select:none; }
+.lead { font-size: 20px; font-weight: 700; margin: 12px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.buttons { display:flex; gap:12px; flex-wrap:wrap; }
+.btn { display:inline-flex; flex-direction:column; justify-content:center; padding: 12px 22px; border-radius: 8px; text-decoration:none; font-weight:700; font-size:16px; line-height:1.4; border:2px solid var(--accent); }
+.btn small { font-weight:400; font-size:12px; opacity:.85; }
+.btn.primary { background: var(--accent); color:#fff; }
+.btn.secondary { background:#fff; color: var(--accent); }
+.btn:hover { filter: brightness(1.06); }
+.badges { margin-top: 18px; display:flex; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--muted); }
+.badges span { border:1px solid var(--line); background:#fff; border-radius:999px; padding:2px 10px; }
+main section { padding: 36px 0 8px; border-bottom: 1px solid var(--line); }
+main section:last-child { border-bottom: none; }
+h2 { font-size: 21px; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 20px 0 6px; }
+.features { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.feature { border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.feature b { display:block; margin-bottom:4px; }
+.feature p { margin:0; color:var(--muted); font-size:14px; }
+ol.steps { padding-left: 1.4em; }
+ol.steps li { margin: 6px 0; }
+code, .hash { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--bg); border:1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.hash { display:block; padding: 8px 10px; word-break: break-all; user-select: all; }
+pre { background: var(--bg); border:1px solid var(--line); border-radius:6px; padding:10px 12px; overflow:auto; font-size:13px; }
+.note { border-left: 4px solid var(--warn); background:#fff8ec; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; font-size: 14px; }
+.ok { border-left-color: var(--ok); background:#eef8f0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg); white-space: nowrap; }
+footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="logo">kuronuri<span>■■</span></p>
+    <p class="lead">黒塗りの下に、文字を残さない。</p>
+    <p class="sub">ブラウザだけで動く、無料・オープンソースのPDF黒塗りツールです。<br>黒い四角を重ねただけで文字が残っているPDFも検知できます。</p>
+    <div class="buttons">
+      <a class="btn primary" href="app.html">ブラウザで今すぐ使う<small>インストール不要</small></a>
+      <a class="btn secondary" href="kuronuri.html" download="kuronuri.html">ダウンロード<small>HTMLファイル 1つ・/*@@SIZE_MB@@*/ MB・v/*@@VERSION@@*/</small></a>
+    </div>
+    <div class="badges"><span>無料</span><span>オープンソース（MIT）</span><span>ファイルを外部送信しない</span><span>オフラインで動作</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>何が違うのか</h2>
+    <p>PDFに黒い四角を重ねるだけの黒塗りでは、<b>下に文字データが残ります</b>。黒い部分をコピーしてメモ帳に貼るだけで、隠したはずの氏名や電話番号が読めてしまいます。kuronuri は、ページを画像にしてから黒を塗り、その画像だけで新しいPDFを作り直します。</p>
+    <div class="features">
+      <div class="feature"><b>下の文字が残らない</b><p>出力PDFは画像だけ。文字・メタデータ・注釈・添付ファイルは引き継ぎません。作成後に「文字情報0件」を自動で検証します。</p></div>
+      <div class="feature"><b>隠れた文字を検知</b><p>既存のPDFで、黒や白の四角で隠れているのに文字が残っている箇所を探し、そのまま修正できます。</p></div>
+      <div class="feature"><b>外部に送信しない</b><p>処理はすべてブラウザの中。通信を禁止する設定が入っているので、PDFがどこかに送られることはありません。</p></div>
+      <div class="feature"><b>文字検索で黒塗り</b><p>氏名や電話番号を検索して範囲を自動で追加。全角/半角の違い、縦書き、正規表現にも対応します。</p></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>ダウンロードして使う</h2>
+    <p>インターネットにつながらない端末や、庁内・社内で配りたい場合はダウンロードしてください。HTMLファイル1つだけで動きます。</p>
+    <ol class="steps">
+      <li>上の「ダウンロード」ボタンで <code>kuronuri.html</code> を保存します。ブラウザによっては「このファイルを保存しますか」などの確認が出ることがあります。その場合は「保存」（または「保持」）を選んでください。</li>
+      <li>保存したファイルをダブルクリックすると、ブラウザで開きます（推奨：Microsoft Edge / Google Chrome の最新版）。</li>
+      <li>あとはインターネット接続なしで使えます。共有フォルダに置いて配ることもできます。</li>
+    </ol>
+
+    <h3>庁内・社内で配る場合</h3>
+    <p>インターネットにつながらない端末で使う場合は、組織の持ち込み手順に従ってファイルを移してください。</p>
+    <div class="note">ファイル無害化の処理によっては、HTML内のプログラム（スクリプト）が削除されて動かなくなることがあります。その場合は情報システム担当にご相談ください。下の方法でファイルが変わっていないか確認できます。</div>
+
+    <h3>ファイルが改ざんされていないか確認する</h3>
+    <p>このバージョンの <code>kuronuri.html</code> の SHA-256 は次の通りです。</p>
+    <span class="hash">/*@@SHA256@@*/</span>
+    <p>Windows では、PowerShell で次のコマンドを実行し、表示された値が上と一致するか確かめます。</p>
+    <pre>Get-FileHash .\kuronuri.html -Algorithm SHA256</pre>
+    <p>この値は、公開されているソースコードからGitHub Actionsで自動ビルドしたファイルのものです（<a href="kuronuri.html.sha256">kuronuri.html.sha256</a>）。</p>
+  </section>
+
+  <section id="usage">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li><b>PDFを開く</b>：画面にPDFをドラッグ＆ドロップするか、「PDFを開く」を押します。</li>
+      <li><b>（任意）黒塗り漏れチェック</b>：「隠れた文字を検知」を押すと、すでに黒塗りされたPDFに文字が残っていないか調べます。見つかった箇所は「検知した箇所を黒塗り範囲に追加」で修正できます。</li>
+      <li><b>黒塗りの範囲を指定</b>：ページ上をドラッグして範囲を追加します。右側の欄に氏名などを入力して「検索して追加」を押すと、自動で範囲を追加します。クリックで選択し、× または Delete キーで削除、Ctrl+Z で元に戻します。</li>
+      <li><b>書き出す</b>：「黒塗りPDFを作成」を押し、「検証OK」と表示されたら「ダウンロード」で保存します。</li>
+      <li><b>最終確認</b>：保存したPDFを開き、黒塗りの位置が正しいか目で確認してください。</li>
+    </ol>
+    <div class="note ok">自動検索で追加した範囲は、文字の位置を推定しています。少しずれることがあるので、必ず目で確認してください。</div>
+
+    <h3>知っておいてほしいこと</h3>
+    <table>
+      <tr><th>文字の検索・コピー</th><td>出力PDFは画像だけなので、文字の検索やコピーはできません（黒塗りの目的上、意図した動作です）。</td></tr>
+      <tr><th>電子署名</th><td>元のPDFの電子署名は引き継がれません。必要なら出力後に署名し直してください。</td></tr>
+      <tr><th>スキャンしたPDF</th><td>文字情報のないページは文字検索できません。範囲を手で指定してください。</td></tr>
+      <tr><th>ファイルサイズ</th><td>解像度（150〜300dpi）と画像形式（JPEG / 可逆圧縮）で調整できます。</td></tr>
+    </table>
+  </section>
+
+  <section id="license">
+    <h2>ライセンスとソースコード</h2>
+    <p>kuronuri は <a href="https://github.com/pons-llc/kuronuri/blob/main/LICENSE">MIT ライセンス</a>のオープンソースソフトウェアです。商用・業務利用、改変、再配布は自由です。ソースコードは <a href="https://github.com/pons-llc/kuronuri">GitHub</a> で公開しています。</p>
+    <p>PDF.js（Apache-2.0）など、同梱しているオープンソースソフトウェアとそのライセンスは <a href="https://github.com/pons-llc/kuronuri/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a> と、ツール画面右下の「ライセンス」から確認できます。ダウンロードしたファイルを改変せずに配る限り、追加の手続きは不要です。</p>
+    <p>本ソフトウェアは無保証で提供されます。重要な文書では、出力結果を必ず確認してください。</p>
+  </section>
+</main>
+
+<footer class="wrap">kuronuri v/*@@VERSION@@*/ · PDF.js /*@@PDFJS_VERSION@@*/ · <a href="https://github.com/pons-llc/kuronuri">GitHub</a></footer>
+</body>
+</html>

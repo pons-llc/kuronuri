@@ -52,8 +52,10 @@ kuronuri は次の手順で、下の文字を**原理的に残さない**よう�
 
 GitHub Pages には、`main` ブランチへの push のたびに GitHub Actions（[.github/workflows/pages.yml](.github/workflows/pages.yml)）がソースからビルドして公開します。
 
-- 公開ページ：`https://<ユーザー名>.github.io/<リポジトリ名>/`
-- 配布用ファイル：同じ場所の `kuronuri.html`（SHA-256 は `kuronuri.html.sha256`）
+- 案内ページ（ダウンロードボタン・使い方）：https://pons-llc.github.io/kuronuri/
+- ブラウザで使う：https://pons-llc.github.io/kuronuri/app.html
+- 配布用ファイル：https://pons-llc.github.io/kuronuri/kuronuri.html（SHA-256 は `kuronuri.html.sha256`。案内ページにも表示）
+- 案内ページのソースは [src/site.html](src/site.html)。バージョン・サイズ・SHA-256 はビルド時に埋め込みます
 - 初回のみ、リポジトリの Settings → Pages → Source を「GitHub Actions」にしてください
 同梱しているオープンソースのライセンス全文は HTML 内に含まれていて、画面右下の「ライセンス」から表示できます。
 **このファイルを改変せずに配る限り、追加の作業は不要です。**

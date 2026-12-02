@@ -100,6 +100,23 @@ for (const [key, value] of Object.entries(replacements)) {
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist', 'kuronuri.html'), html);
 
+// Landing page for GitHub Pages (download button, usage, SHA-256)
+const toolSha = sha256(Buffer.from(html));
+writeFileSync(join(root, 'dist', 'kuronuri.html.sha256'), `${toolSha}  kuronuri.html\n`);
+let site = readText(root, 'src', 'site.html');
+const siteValues = {
+  VERSION: pkg.version,
+  SIZE_MB: (Buffer.byteLength(html) / 1024 / 1024).toFixed(1),
+  SHA256: toolSha,
+  PDFJS_VERSION: pdfjsPkg.version,
+};
+for (const [key, value] of Object.entries(siteValues)) {
+  const token = `/*@@${key}@@*/`;
+  if (!site.includes(token)) throw new Error(`Site token missing: ${token}`);
+  site = site.replaceAll(token, () => value);
+}
+writeFileSync(join(root, 'dist', 'index.html'), site);
+
 // THIRD_PARTY_NOTICES.md (also kept in the repo)
 let notices = `# Third-party notices\n\n` +
   `dist/kuronuri.html に同梱しているサードパーティ製ソフトウェアとそのライセンスです。\n` +

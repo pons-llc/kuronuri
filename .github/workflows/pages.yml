@@ -30,11 +30,12 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          cp dist/kuronuri.html _site/index.html
-          cp dist/kuronuri.html _site/kuronuri.html
-          cp THIRD_PARTY_NOTICES.md LICENSE _site/
+          cp dist/index.html _site/index.html                # landing page
+          cp dist/kuronuri.html _site/app.html               # use in the browser
+          cp dist/kuronuri.html _site/kuronuri.html          # download
+          cp dist/kuronuri.html.sha256 THIRD_PARTY_NOTICES.md LICENSE _site/
           touch _site/.nojekyll
-          sha256sum _site/kuronuri.html | tee _site/kuronuri.html.sha256
+          (cd _site && sha256sum -c kuronuri.html.sha256)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
